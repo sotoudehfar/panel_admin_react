@@ -61,7 +61,9 @@ export default function PaginatedTable({
                 setSearchChar(e.target.value);
               }}
             />
-            <span className="input-group-text">{searchParams.title || "جستجو"}</span>
+            <span className="input-group-text">
+              {searchParams.title || "جستجو"}
+            </span>
           </div>
         </div>
         <div className="col-12 col-md-6 col-lg-4 d-flex flex-column align-items-end">
@@ -84,19 +86,25 @@ export default function PaginatedTable({
             </tr>
           </thead>
           <tbody>
-            {tableData.map((d, dIndex) => (
-              <tr key={d.id || dIndex}>
-                {dataInfo.map((i, index) =>
-                  i.field ? (
-                    <td key={i.field + "_" + (d.id || dIndex)}>{d[i.field]}</td>
-                  ) : (
-                    <td key={(d.id || dIndex) + "_" + index}>
-                      {i.elements(d)}
-                    </td>
-                  )
-                )}
-              </tr>
-            ))}
+            {tableData.map((d, dIndex) => {
+              // جلوگیری از ارور در صورت وجود دیتای نامعتبر یا undefined
+              if (!d) return null;
+              const rowKey = d?.id ?? dIndex;
+
+              return (
+                <tr key={rowKey}>
+                  {dataInfo.map((i, index) =>
+                    i.field ? (
+                      <td key={`${i.field}_${rowKey}`}>{d[i.field] ?? "-"}</td>
+                    ) : (
+                      <td key={`${rowKey}_${index}`}>
+                        {i.elements ? i.elements(d) : null}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       ) : (
@@ -119,7 +127,10 @@ export default function PaginatedTable({
               </span>
             </li>
             {pages.map((page) => (
-              <li key={page} className={`page-item ${currentPage === page ? "active" : ""}`}>
+              <li
+                key={page}
+                className={`page-item ${currentPage === page ? "active" : ""}`}
+              >
                 <span
                   className="page-link pointer"
                   onClick={() => {

@@ -12,9 +12,8 @@ import Deliveries from "./deliveries/Deliveries";
 import Cards from "./cards/Cards";
 import Orders from "./orders/Orders";
 import Users from "./users/Users";
-import Rolles from "./rolles/Rolles";
+import Rolles from "./roles/Roles.jsx";
 import Questions from "./questions/Questions";
-import Permissions from "./peromissions/Permissions";
 import Discounts from "./discounts/Discounts";
 import Logout from "./auth/Logout";
 import CategoryChildren from "./category/CategoryChildren.jsx";
@@ -23,6 +22,11 @@ import Garanties from "./garanties/Guaranties.jsx";
 import AddProduct from "./product/AddProduct.jsx";
 import ProductGallery from "./product/ProductGallery.jsx";
 import AddDiscounts from "./discounts/AddDiscounts.jsx";
+import Permissions from "./peromissions/Permissions.jsx";
+import Roles from "./roles/Roles.jsx";
+import AddRole from "./roles/AddRole.jsx";
+import AddUsers from "./users/AddUser.jsx";
+
 
 export default function Content() {
   const { showSidebar } = useContext(AdminContext);
@@ -51,12 +55,18 @@ export default function Content() {
         <Route path="/deliveries" element={<Deliveries />} />
         <Route path="/cards" element={<Cards />} />
         <Route path="/orders" element={<Orders />} />
-        <Route path="/users" element={<Users />} />
+      
         <Route path="/rolls" element={<Rolles />} />
         <Route path="/questions" element={<Questions />} />
         <Route path="/permissions" element={<Permissions />} />
         <Route path="/discounts" element={<Discounts />}>
           <Route path="add-discount-code" element={<AddDiscounts />} />
+        </Route>
+        <Route path="/roles" element={<Roles />}>
+          <Route path="add-role" element={<AddRole />} />
+        </Route>
+        <Route path="/users" element={<Users />}>
+          <Route path="add-users" element={<AddUsers />} />
         </Route>
         <Route path="/logout" element={<Logout />} />
         <Route path="*" element={<Dashboard />} /> /*if user enter other word

@@ -412,6 +412,13 @@ td , th {
     background: rgb(85, 84, 84);
 }
 
+.sidebar_items_container{
+    max-height: calc(100vh - 210px)!important;
+    /* overflow: auto; */
+      overflow-y: auto;
+  overflow-x: hidden;
+}
+
 /* sidebar end-------<<<<<<< */
 
 

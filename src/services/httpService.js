@@ -15,16 +15,12 @@ axiosInstance.interceptors.response.use(
   },
   (error) => {
     let status = "خطای شبکه";
-    let message =
-      "ارتباط با سرور برقرار نشد؛ لطفاً اینترنت یا وضعیت سرور را بررسی کنید.";
+    let message = "ارتباط با سرور برقرار نشد؛ لطفاً اینترنت یا وضعیت سرور را بررسی کنید.";
 
     if (error.response) {
       status = error.response.status;
 
-      message =
-        error.response.data?.message ||
-        error.response.data?.error ||
-        "خطایی از سمت سرور رخ داده است.";
+      message =  error.response.data?.message ||   error.response.data?.error ||    "خطایی از سمت سرور رخ داده است.";
 
       if (status === 401) {
         localStorage.removeItem("loginToken");
@@ -54,7 +50,6 @@ axiosInstance.interceptors.response.use(
       AlertForm(status, message, "error");
     }
 
-    console.error("HTTP Error:", error);
 
     return Promise.reject(error);
   }

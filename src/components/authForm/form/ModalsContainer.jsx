@@ -1,15 +1,28 @@
+import { createPortal } from "react-dom";
 
-import { createPortal } from 'react-dom';
-
-const ModalsContainer = ({  children, id,  fullScreen,  title,  className,  closeFunction}) => {
-  
-    return createPortal(
-    <div className={`modal fade back_smoke animate__animated animate__fadeIn animate__fast ${className || ""}`}  
-     id={id}  
-      tabIndex="-1"  
-       aria-hidden="true" >
-      
-      <div className={`modal-dialog animate__animated animate__fadeInDown animate__fast ${fullScreen ? "modal-fullscreen" : ""}`}>
+const ModalsContainer = ({
+  children,
+  id,
+  fullScreen,
+  title,
+  className,
+  closeFunction,
+}) => {
+  return createPortal(
+    <div
+      className={`modal fade back_smoke animate__animated animate__fadeIn animate__fast ${
+        className || ""
+      }`}
+      id={id}
+      tabIndex="-1"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div
+        className={`modal-dialog animate__animated animate__fadeInDown animate__fast ${
+          fullScreen ? "modal-fullscreen" : ""
+        }`}
+      >
         <div className="modal-content">
           <div className="modal-header">
             <h5 className="modal-title flex-fill" id="exampleModalLabel">
@@ -24,9 +37,7 @@ const ModalsContainer = ({  children, id,  fullScreen,  title,  className,  clos
             ></button>
           </div>
 
-          <div className="modal-body">
-            {children}
-          </div>
+          <div className="modal-body">{children}</div>
 
           <div className="modal-footer">
             <button
@@ -41,7 +52,7 @@ const ModalsContainer = ({  children, id,  fullScreen,  title,  className,  clos
         </div>
       </div>
     </div>,
-    document.getElementById('modals-root')
+    document.getElementById("modals-root")
   );
 };
 
