@@ -1,12 +1,12 @@
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 
 export default function LeftContent() {
+const userData = useSelector((state) => state.userReducer.data);
+const user = Array.isArray(userData) ? userData[0] : userData;
+
   return (
-   
-   
-   
-   <div className="left_content d-flex flex-row-reverse align-items-center position-relative">
-      
+    <div className="left_content d-flex flex-row-reverse align-items-center position-relative">
       <div className="dropdown">
         <i
           className="fas fa-grip-vertical fa-2x me-3 pointer"
@@ -21,17 +21,13 @@ export default function LeftContent() {
         >
           <li>
             <span className="dropdown-item text-center fw-bold py-2">
-              قاسم بساکی
-            </span>
+              {user?.full_name || user?.user_name || "کاربر آزاد"}</span>
+
+
           </li>
 
           <li>
-            <Link
-              className="dropdown-item d-flex align-items-center"
-              to="/dashboard"
-            >
-              <i className="fas fa-tachometer-alt me-2"></i>
-              داشبورد
+            <Link className="dropdown-item d-flex align-items-center"   to="/dashboard" > <i className="fas fa-tachometer-alt me-2"></i>داشبورد
             </Link>
           </li>
 

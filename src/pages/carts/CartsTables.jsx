@@ -1,6 +1,6 @@
 
 
-export default function CardsTables() {
+export default function CartsTables() {
   return (
     <>
       <table className="table table-responsive text-center table-hover table-bordered">

@@ -1,7 +1,9 @@
 import { NavLink } from "react-router-dom";
+import { useHasPermission } from "../../../hook/peromissionHook";
 
-export default function SidbarItems({items , icon , targetPath}) {
-  return (
+export default function SidbarItems({items , icon , targetPath, pTitle}) {
+  const hasPerm = useHasPermission(pTitle)
+  return hasPerm &&(
     <>
       <NavLink to={targetPath}
         className="py-1 text-start pe-4 sidebar_menu_item  sideeebar"

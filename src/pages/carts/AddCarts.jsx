@@ -1,7 +1,7 @@
 import ModalsContainer from "../../components/authForm/form/ModalsContainer";
 
 
-export default function AddCards() {
+export default function AddCarts() {
   return (
     <>
       <button

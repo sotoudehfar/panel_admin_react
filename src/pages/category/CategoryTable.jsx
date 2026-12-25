@@ -7,6 +7,7 @@ import Action from "./tableAddition/Action";
 import { Outlet, useParams } from "react-router-dom";
 import { convertDate } from "../../layout/util/convertDate";
 import { AlertForm, Confirm } from "../../layout/util/AlertForm";
+import { useHasPermission } from "../../hook/peromissionHook";
 
 export default function CategoryTable() {
 
@@ -15,6 +16,10 @@ export default function CategoryTable() {
   const [data, setData] = useState([]);
   const [forceRender, setForceRender] = useState(0)
   const [loading, setLoading] = useState(false);
+
+
+
+  const hasAddCategoryPerm = useHasPermission("create_category")
 
   const handleGetCategories = async () => {
     setLoading(true)
@@ -101,7 +106,7 @@ const handleDeleteCategory = async (rowData) => {
         loading={loading}
 
       >
-        <AddCategory  setForceRender={setForceRender}/>
+      {  hasAddCategoryPerm && <AddCategory  setForceRender={setForceRender}/> }
       </PaginatedTable>
 
     </>

@@ -7,7 +7,7 @@ import { deleteRoleService, getAllRolesService } from "../../services/users";
 import Actions from "./Actions";
 
 
-export default function RolesTables() {
+export default function RollesTables() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(false);
 
@@ -71,7 +71,7 @@ return (
     searchParams={searchParams}
     loading={loading}
   >
-    <AddButtonLink href="/roles/add-role" />
+    <AddButtonLink href="/rolles/add-rolle" />
     <Outlet context={{ setData }} />
   </PaginatedTable>
 );

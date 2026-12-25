@@ -1,5 +1,8 @@
-export default function SilebarGroupTitle({ title }) {
-  return (
+import { useHasPermission } from "../../../hook/peromissionHook";
+
+export default function SilebarGroupTitle({ title, pTitle }) {
+    const hasPerm = useHasPermission(pTitle)
+  return hasPerm && (
     <>
       <div className="py-1 text-start d-flex justify-content-center no_pointer no_hover ">
         <span className="hiddenable no_wrap group_sidebar_title">{title}</span>

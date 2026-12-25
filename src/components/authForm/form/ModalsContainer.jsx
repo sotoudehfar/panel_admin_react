@@ -8,6 +8,14 @@ const ModalsContainer = ({
   className,
   closeFunction,
 }) => {
+  const handleClose = (e) => {
+    // برداشتن فوکوس برای رفع خطای aria-hidden در کنسول
+    e.currentTarget.blur();
+    if (closeFunction) {
+      closeFunction(e);
+    }
+  };
+
   return createPortal(
     <div
       className={`modal fade back_smoke animate__animated animate__fadeIn animate__fast ${
@@ -33,7 +41,7 @@ const ModalsContainer = ({
               className="btn-close"
               data-bs-dismiss="modal"
               aria-label="Close"
-              onClick={closeFunction || null}
+              onClick={handleClose}
             ></button>
           </div>
 
@@ -44,7 +52,7 @@ const ModalsContainer = ({
               type="button"
               className="btn btn-secondary"
               data-bs-dismiss="modal"
-              onClick={closeFunction || null}
+              onClick={handleClose}
             >
               انصراف
             </button>

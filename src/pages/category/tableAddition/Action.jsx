@@ -1,59 +1,65 @@
 import { useContext } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { CategoryContext } from "../../../context/categoryContext";
+import ActionIcon from "../../../components/authForm/form/ActionIcon";
 
-export default function Action({ rowData , handleDeleteCategory}) {
+export default function Action({ rowData, handleDeleteCategory }) {
   const navigate = useNavigate();
-  const {SetEditId} = useContext(CategoryContext)
-  const { categoryId } = useParams();
+  const params = useParams();
+  const { setEditId, SetEditId } = useContext(CategoryContext);
+  const handleSetEditId = setEditId || SetEditId;
+
   return (
     <>
-      { !categoryId ? (
-        <i
-          className="fas fa-project-diagram text-info hoverable_text pointer has_tooltip"
+      {/* ۱. آیکون مشاهده زیرمجموعه‌ها */}
+      {!params.categoryId ? (
+        <ActionIcon
+          icon="fas fa-project-diagram text-info"
+          pTitle="read_categories"
+          title="زیرمجموعه"
           onClick={() =>
-            navigate(`/category/${rowData.id}`, {
+            navigate(`/categories/${rowData.id}`, {
               state: {
                 parentData: rowData,
               },
             })
           }
-        ></i>
+        />
       ) : null}
 
-      <i 
-        className="fas fa-edit text-warning mx-1 hoverable_text pointer has_tooltip"
+      {/* ۲. آیکون ویرایش دسته */}
+      <ActionIcon
+        icon="fas fa-edit text-warning"
+        pTitle="update_category"
         title="ویرایش دسته"
-        data-bs-placement="top"
         data-bs-toggle="modal"
         data-bs-target="#add_product_category_modal"
-        onClick={()=>SetEditId(rowData.id)}
-      ></i>
-      {
-       categoryId ? (
-         <i 
-           className="fas fa-receipt text-success hoverable_text pointer has_tooltip px-2"
-           title="افزودن ویژگی"
-           data-bs-placement="top"
-             onClick={() =>
-               navigate(`/category/${rowData.id}/attributes`, {
-                 state: {
-                   categoryData: rowData,
-                 },
-               })
-             }
-         
-         ></i>
-       ): null
-      }
-  
-      <i 
-        className="fas fa-times text-danger hoverable_text pointer has_tooltip"
+        onClick={() => handleSetEditId(rowData.id)}
+      />
+
+      {/* ۳. آیکون افزودن ویژگی (فقط وقتی داخل یک زیرمجموعه هستیم) */}
+      {params.categoryId ? (
+        <ActionIcon
+          icon="fas fa-receipt text-primary"
+          pTitle="create_category_attr"
+          title="افزودن ویژگی"
+          onClick={() =>
+            navigate(`/categories/${rowData.id}/attributes`, {
+              state: {
+                categoryData: rowData,
+              },
+            })
+          }
+        />
+      ) : null}
+
+      {/* ۴. آیکون حذف دسته */}
+      <ActionIcon
+        icon="fas fa-times text-danger"
+        pTitle="delete_category"
         title="حذف دسته"
-        data-bs-placement="top"
-        data-bs-toggle="tooltip"
-        onClick={()=> handleDeleteCategory(rowData)}
-      ></i>
+        onClick={() => handleDeleteCategory(rowData)}
+      />
     </>
   );
 }

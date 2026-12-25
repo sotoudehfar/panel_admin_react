@@ -6,7 +6,8 @@ import ModalsContainer from "../../components/authForm/form/ModalsContainer";
 import FormikControl from "../../components/authForm/form/FormikControl";
 import SubmitButton from "../../components/authForm/form/SubmitButton";
 import {
-  getAllPermissionsService } from "../../services/users";
+  getAllPermissionsService, 
+  getSingleRolleService} from "../../services/users";
 import { 
   initialValues, 
   onSubmit, 
@@ -15,7 +16,7 @@ import {
   permissionsValidationSchema 
 } from "./Core";
 
-const AddRole = () => {
+const AddRolle = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -46,7 +47,7 @@ const AddRole = () => {
 
         // دریافت نقش هنگام ویرایش نقش یا دسترسی‌های آن
         if (roleIdToEdit) {
-          const roleRes = await getSinglrRoleService(roleIdToEdit);
+          const roleRes = await getSingleRolleService(roleIdToEdit);
 
           if (roleRes.status === 200) {
             const role = roleRes.data.data;
@@ -145,4 +146,4 @@ const AddRole = () => {
   );
 };
 
-export default AddRole;
+export default AddRolle;

@@ -1,8 +1,7 @@
-import AddCards from "./AddCards";
-import CardsTables from "./CardsTables";
+import AddCards from "./AddCarts";
+import CartsTables from "./CartsTables";
 
-export default function Cards() {
-  return (
+export default function Carts() {  return (
     <>
       <div
         id="manage_cart_section"
@@ -24,7 +23,7 @@ export default function Cards() {
             <AddCards />
           </div>
         </div>
-        <CardsTables />
+        <CartsTables />
       </div>
     </>
   );

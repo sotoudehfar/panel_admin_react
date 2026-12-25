@@ -28,6 +28,9 @@ export const getSingleUserService = (userId) => {
     return httpService(`/admin/users/${userId}`, "get");
 };
 
+export const getSingleRolleService = (rolleId) => {
+    return httpService(`/admin/rolles/${rolleId}`, "get");
+};
 // ویرایش مشخصات یک نقش
 export const editRoleService = (roleId, data) => {
     return httpService(`/admin/roles/${roleId}`, "put", data);
